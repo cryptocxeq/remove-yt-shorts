@@ -7,7 +7,6 @@
     "128": "icon128.png"
   },
   "permissions": ["storage"],
-  "host_permissions": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
   "action": {
     "default_title": "YouTube controls",
     "default_icon": "icon128.png",
