@@ -14,7 +14,7 @@ The extension requests storage access for these settings and runs only on YouTub
 
 ## Store artwork
 
-The `store-assets` folder contains three 1280�800 screenshots and a 440�280 promo tile. On Windows, run `store-assets/build-assets.ps1` to rebuild them.
+The `store-assets` folder contains a 128�128 icon, three 1280�800 screenshots, and a 440�280 promo tile. On Windows, run `store-assets/build-assets.ps1` to rebuild them.
 
 ## License
 
