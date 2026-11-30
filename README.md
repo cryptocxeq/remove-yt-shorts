@@ -12,6 +12,10 @@ Use the toolbar button to turn either filter on or off. Settings save automatica
 
 The extension requests storage access for these settings and runs only on YouTube.
 
+## Store artwork
+
+The `store-assets` folder contains three 1280�800 screenshots and a 440�280 promo tile. On Windows, run `store-assets/build-assets.ps1` to rebuild them.
+
 ## License
 
 MIT
