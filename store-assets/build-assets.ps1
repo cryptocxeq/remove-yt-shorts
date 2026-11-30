@@ -260,8 +260,30 @@ function Build-PromoTile {
   Save-Canvas $canvas "promo-tile.png"
 }
 
+function Build-StoreIcon {
+  $canvas = New-Canvas 128 128 "#21171d"
+  $g = $canvas.Graphics
+  Fill-Rounded $g 18 18 92 92 22 "#fbfaf9"
+  Draw-Text $g "YT" 33 24 19 "#c5221f" -Bold
+  Fill-Rounded $g 33 55 62 12 6 "#e8e4e3"
+  Fill-Rounded $g 33 81 62 12 6 "#e8e4e3"
+  Fill-Rounded $g 33 55 37 12 6 "#c5221f"
+  $knob = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::White)
+  $g.FillEllipse($knob, 59, 50, 22, 22)
+  $knob.Dispose()
+  $knob = [System.Drawing.SolidBrush]::new((Get-Color "#c5221f"))
+  $g.FillEllipse($knob, 75, 76, 22, 22)
+  $knob.Dispose()
+  $pen = [System.Drawing.Pen]::new((Get-Color "#c5221f"), 2)
+  $g.DrawEllipse($pen, 59, 50, 22, 22)
+  $pen.Dispose()
+  Save-Canvas $canvas "store-icon-128.png"
+  Copy-Item -LiteralPath (Join-Path $outputDir "store-icon-128.png") -Destination (Join-Path (Split-Path $outputDir -Parent) "icon128.png") -Force
+}
+
 Build-ScreenshotControls
 Build-ScreenshotShorts
 Build-ScreenshotGames
 Build-PromoTile
+Build-StoreIcon
 
