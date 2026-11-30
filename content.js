@@ -27,7 +27,7 @@
 
   const style = document.createElement("style");
   style.textContent = `
-    [data-rys-short][hidden], [data-rys-game][hidden] { display: none !important; }
+    [data-rys-hidden] { display: none !important; }
 
     html.rys-hide-shorts ytd-reel-shelf-renderer,
     html.rys-hide-shorts ytm-reel-shelf-renderer,
@@ -59,7 +59,9 @@
         items.delete(item);
         continue;
       }
-      if (item.hidden !== enabled) item.hidden = enabled;
+      if (item.hasAttribute("data-rys-hidden") !== enabled) {
+        item.toggleAttribute("data-rys-hidden", enabled);
+      }
     }
   }
 
@@ -92,12 +94,16 @@
       if (link.matches(shortLinkSelector)) {
         item.dataset.rysShort = "";
         shortItems.add(item);
-        if (item.hidden !== settings.shorts) item.hidden = settings.shorts;
+        if (item.hasAttribute("data-rys-hidden") !== settings.shorts) {
+          item.toggleAttribute("data-rys-hidden", settings.shorts);
+        }
       }
       if (link.matches(gameLinkSelector)) {
         item.dataset.rysGame = "";
         gameItems.add(item);
-        if (item.hidden !== settings.games) item.hidden = settings.games;
+        if (item.hasAttribute("data-rys-hidden") !== settings.games) {
+          item.toggleAttribute("data-rys-hidden", settings.games);
+        }
       }
     }
   }
